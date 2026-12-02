@@ -14,8 +14,8 @@ export class Stepper {
     simulation = input.required<Simulation>();
     disable$ = computed(() => this.disableStepper$(this.simulation()));
 
-    intervalValue: number = 1;
-    intervalUnit: string = 'steps'
+    intervalValue = signal<number>(1);
+    intervalUnit = signal<string>('steps');
 
     onIntervalValueChange(event: Event) {
         const input = event.target as HTMLInputElement;
