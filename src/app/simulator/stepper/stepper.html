@@ -19,6 +19,7 @@
             id="intervalValue"
             type="number"
             class="form-control"
+            aria-label="interval size"
             [value]="intervalValue"
             [attr.min]="intervalUnit === 'steps' ? '0' : '0.00'"
             [attr.step]="intervalUnit === 'steps' ? '1' : '0.05'"
