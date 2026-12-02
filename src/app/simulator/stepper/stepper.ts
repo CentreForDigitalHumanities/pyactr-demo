@@ -1,4 +1,4 @@
-import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy, signal } from '@angular/core';
 import { Simulation } from '../simulation-manager';
 import { map } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -20,10 +20,10 @@ export class Stepper {
     onIntervalValueChange(event: Event) {
         const input = event.target as HTMLInputElement;
         const value = Number(input.value);
-        if (this.intervalUnit === 'steps') {
-            this.intervalValue = Math.floor(value);
+        if (this.intervalUnit() === 'steps') {
+            this.intervalValue.set(Math.floor(value));
         } else {
-            this.intervalValue = value;
+            this.intervalValue.set(value);
         }
     }
 
