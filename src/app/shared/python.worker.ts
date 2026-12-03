@@ -141,6 +141,27 @@ class PythonRunner {
         }
     }
 
+    async resetSimulation() {
+        if (!this.model) {
+            return;
+        }
+        this.post('starting');
+        try {
+            const pyodide = await this.pyodide;
+            // Re-execute the original script to create a fresh model
+            const result = await pyodide.runPythonAsync(this.script);
+            const hasModel = isACTRModel(pyodide, result);
+            if (!hasModel) {
+                throw new Error('The script did not create a valid ACT-R model.');
+            }
+            this.model = result as ACTRModel;
+            this.simulation = this.newSimulation(this.model);
+            this.post('complete');
+        } catch (err) {
+            this.post('error', err);
+        }
+    }
+
     private newSimulation(model: ACTRModel): ACTRSimulation {
         return model.simulation.callKwargs({gui: false});
     }
@@ -174,15 +195,19 @@ addEventListener('message', async ({ data }: { data: PageMessage}) => {
         runner.runScript();
     }
 
-    if (data.type == 'step') {
+    if (data.type === 'step') {
         runner?.stepSimulation();
     }
 
-    if (data.type == 'run') {
+    if (data.type === 'run') {
         runner?.runSimulation();
     }
 
-    if (data.type == 'stepMultiple') {
+    if (data.type === 'stepMultiple') {
         runner?.stepMultipleSimulation(data.intervalValue, data.intervalUnit);
+    }
+
+    if (data.type === 'reset'){
+        runner?.resetSimulation();
     }
 });

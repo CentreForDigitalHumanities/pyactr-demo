@@ -1,7 +1,7 @@
 @let sim = simulation();
 @let disable = disable$() | async;
 
-<div class="d-flex align-items-center justify-content-between gap-6">
+<div class="d-flex align-items-center justify-content-between gap-4">
     <div class="d-flex gap-2">
         <button class="btn btn-primary" 
             (click)="sim.step()"
@@ -38,6 +38,11 @@
             (click)="sim.stepMultiple(intervalValue(), intervalUnit())"
             [disabled]="disable">
             Run
+        </button>
+        <button class="btn btn-primary" 
+            (click)="sim.reset()"
+            [disabled]="disable">
+            Reset
         </button>
     </div>
 </div>
