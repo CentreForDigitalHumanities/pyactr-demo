@@ -18,6 +18,9 @@ export type PageMessage = {
     type: 'stepMultiple';
     intervalValue: number;
     intervalUnit: string;
+} | {
+    id: number;
+    type: 'reset';
 };
 
 export type WorkerMessageStatus =

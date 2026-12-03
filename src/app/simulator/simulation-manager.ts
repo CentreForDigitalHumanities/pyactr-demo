@@ -94,6 +94,14 @@ export class Simulation {
          });
     }
 
+    reset() {
+        this.stepperConsole.set([]);
+        this.python.postMessage({
+            id: this.id,
+            type: 'reset'
+        });
+    }
+
     private onWorkerMessage(data: WorkerMessage) {
         if (data.status === 'starting') {
             if (this.status$.value.stage !== 'stepper') {
