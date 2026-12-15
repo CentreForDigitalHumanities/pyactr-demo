@@ -1,3 +1,18 @@
 @let sim = simulation();
 
-<app-output-console [console]="sim.stepperConsole()" />
+<ul ngbNav #nav="ngbNav" class="nav-tabs">
+    <li ngbNavItem="console">
+        <button ngbNavLink>Console output</button>
+        <ng-template ngbNavContent>
+            <app-output-console [console]="sim.stepperConsole()" />
+        </ng-template>
+    </li>
+    <li ngbNavItem="decmem">
+        <button ngbNavLink>Declarative memory</button>
+        <ng-template ngbNavContent>
+
+        </ng-template>
+    </li>
+</ul>
+
+<div [ngbNavOutlet]="nav" class="mt-3"></div>
