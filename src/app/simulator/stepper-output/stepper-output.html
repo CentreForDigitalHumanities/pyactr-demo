@@ -7,12 +7,14 @@
             <app-output-console [console]="sim.stepperConsole()" />
         </ng-template>
     </li>
-    <li ngbNavItem="decmem">
-        <button ngbNavLink>Declarative memory</button>
-        <ng-template ngbNavContent>
-
-        </ng-template>
-    </li>
+    @if (sim.modelState(); as modelState) {
+        <li ngbNavItem="decmem">
+            <button ngbNavLink>Declarative memory</button>
+            <ng-template ngbNavContent>
+                <app-declarative-memory [modelState]="modelState" />
+            </ng-template>
+        </li>
+    }
 </ul>
 
 <div [ngbNavOutlet]="nav" class="mt-3"></div>
