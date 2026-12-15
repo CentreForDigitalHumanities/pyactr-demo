@@ -1,1 +1,36 @@
-<p>declarative-memory works!</p>
+@let decmem = modelState().decmem;
+
+<table class="table" style="table-layout: fixed;">
+    <colgroup>
+        <col span="1" style="width: 3rem">
+        <col span="1" style="width: 30%">
+    </colgroup>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Type</th>
+            <th>Values</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (chunk of decmem; track $index; let index = $index) {
+            <tr>
+                <td>{{index}}</td>
+                <td><code>{{chunk.typeName}}</code></td>
+                <td>
+                    <table class="table table-sm table-borderless mb-0" style="table-layout: fixed;">
+                        <tbody>
+                            @for (key of keys(chunk.values); track key; let last = $last) {
+                                <tr [style.--bs-border-width]="last ? '0px' : '1px'">
+                                    <th><code>{{key}}</code></th>
+                                    <td><code>{{chunk.values[key]}}</code></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
