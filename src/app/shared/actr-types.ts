@@ -18,6 +18,9 @@ type ACTRSimulationKwargs = {
 }
 
 export type ACTRModel = {
+    productions: any,
+    decmem: any,
+    goal: any,
     simulation: {
         callKwargs: (kwargs: ACTRSimulationKwargs) => ACTRSimulation
     },
