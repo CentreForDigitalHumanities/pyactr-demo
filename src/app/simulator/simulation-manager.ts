@@ -2,6 +2,7 @@ import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { BehaviorSubject, filter, merge, Subject, takeUntil } from 'rxjs';
 import { Python } from '../shared/python';
 import { WorkerMessage } from '../shared/python-interface';
+import { ModelState } from '../shared/state';
 
 let nextID = 0;
 
@@ -39,6 +40,7 @@ export class Simulation {
     scriptConsole = signal<ConsoleEvent[]>([]);
     stepperConsole = signal<ConsoleEvent[]>([]);
     status$ = new BehaviorSubject<SimulationStatus>({ stage: 'loading', status: 'idle' });
+    modelState = signal<ModelState | undefined>(undefined);
 
     private interrupt$ = new Subject<void>();
     private currentConsole = signal<WritableSignal<ConsoleEvent[]>>(this.scriptConsole);
@@ -86,8 +88,8 @@ export class Simulation {
     }
 
     stepMultiple(intervalValue: number, intervalUnit: string) {
-        this.python.postMessage({ 
-            id: this.id, 
+        this.python.postMessage({
+            id: this.id,
             type: 'stepMultiple',
             intervalValue: intervalValue,
             intervalUnit: intervalUnit
@@ -116,6 +118,7 @@ export class Simulation {
             this.interrupt$.complete();
             if (this.status$.value.stage == 'script') {
                 if (data.value) {
+                    this.modelState.set(data.value as ModelState);
                     this.status$.next({ stage: 'stepper', status: 'idle' });
                     this.currentConsole.set(this.stepperConsole);
                 } else {
@@ -123,6 +126,7 @@ export class Simulation {
                     this.status$.complete();
                 }
             } else if (this.status$.value.stage == 'stepper') {
+                this.modelState.set(data.value as ModelState);
                 this.status$.next({ stage: 'stepper', status: 'idle' });
             }
         }
