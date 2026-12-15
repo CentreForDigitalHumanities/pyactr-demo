@@ -2,10 +2,11 @@ import { Component, computed, input, ChangeDetectionStrategy, signal } from '@an
 import { Simulation } from '../simulation-manager';
 import { map } from 'rxjs';
 import { CommonModule } from '@angular/common';
+import { StepperOutput } from '../stepper-output/stepper-output';
 
 @Component({
     selector: 'app-stepper',
-    imports: [CommonModule],
+    imports: [CommonModule, StepperOutput],
     templateUrl: './stepper.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './stepper.scss',
