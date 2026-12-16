@@ -1,0 +1,41 @@
+@let sim = simulation();
+
+<ul ngbNav #nav="ngbNav" class="nav-tabs">
+    <li ngbNavItem="console">
+        <button ngbNavLink>Console output</button>
+        <ng-template ngbNavContent>
+            <app-output-console [console]="sim.stepperConsole()" />
+        </ng-template>
+    </li>
+    @if (sim.modelState(); as modelState) {
+        <li ngbNavItem="state">
+            <button ngbNavLink>Model state</button>
+            <ng-template ngbNavContent>
+                <div class="mb-3">
+                    <label class="form-label" for="input-state-view">View:</label>
+                    <select id="input-state-view" class="form-select"
+                        [(ngModel)]="stateView">
+                        <option value="decmem">Declarative memory</option>
+                        <option value="goal">Goal</option>
+                        <option value="productions">Procedural memory</option>
+                    </select>
+                </div>
+
+                @switch (stateView()) {
+                    @case ('decmem') {
+                        <app-memory-chunks-view [chunks]="modelState.decmem" />
+                    }
+                    @case ('goal') {
+                        <app-memory-chunks-view [chunks]="modelState.goal" />
+                    }
+                    @case ('productions') {
+                        <app-production-view [rules]="modelState.productions" />
+                    }
+                }
+            </ng-template>
+        </li>
+
+    }
+</ul>
+
+<div [ngbNavOutlet]="nav" class="mt-3"></div>

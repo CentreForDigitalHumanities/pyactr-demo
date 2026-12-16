@@ -2,6 +2,7 @@
 
 import { ACTRModel, ACTRSimulation } from "./actr-types";
 import { type WorkerMessageStatus, type WorkerMessage, type PageMessage } from "./python-interface";
+import { getModelState } from "./state";
 
 importScripts('https://cdn.jsdelivr.net/pyodide/v0.29.1/full/pyodide.js');
 
@@ -81,8 +82,10 @@ class PythonRunner {
                 const hasModel = isACTRModel(pyodide, result);
                 if (hasModel) {
                     this.model = result as ACTRModel;
+                    this.post('complete', getModelState(this.model))
+                } else {
+                    this.post('complete', null);
                 }
-                this.post('complete', hasModel);
             });
         } catch (err) {
             this.post('error', err);
@@ -97,7 +100,7 @@ class PythonRunner {
             try {
                 this.post('starting');
                 this.simulation.step();
-                this.post('complete');
+                this.post('complete', getModelState(this.model));
             } catch (err) {
                 this.post('error', err);
             }
@@ -112,7 +115,7 @@ class PythonRunner {
             try {
                 this.post('starting');
                 this.simulation.run();
-                this.post('complete');
+                this.post('complete', getModelState(this.model));
             } catch (err) {
                 this.post('error', err);
             }
@@ -134,7 +137,7 @@ class PythonRunner {
                         this.simulation.step();
                     }
                 }
-                this.post('complete');
+                this.post('complete', getModelState(this.model));
             } catch (err) {
                 this.post('error', err);
             }

@@ -1,14 +1,14 @@
 @let sim = simulation();
 @let disable = disable$() | async;
 
-<div class="d-flex align-items-center justify-content-between gap-6">
+<div class="d-flex align-items-center justify-content-between gap-6 mb-3">
     <div class="d-flex gap-2">
-        <button class="btn btn-primary" 
+        <button class="btn btn-primary"
             (click)="sim.step()"
             [disabled]="disable">
             Step
         </button>
-        <button class="btn btn-primary" 
+        <button class="btn btn-primary"
             (click)="sim.run()"
             [disabled]="disable">
             Run all
@@ -34,10 +34,12 @@
             <option value="seconds">Seconds</option>
             <option value="steps">Steps</option>
         </select>
-        <button class="btn btn-primary" 
+        <button class="btn btn-primary"
             (click)="sim.stepMultiple(intervalValue(), intervalUnit())"
             [disabled]="disable">
             Run
         </button>
     </div>
 </div>
+
+<app-stepper-output [simulation]="simulation()" />
