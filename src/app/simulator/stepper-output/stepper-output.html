@@ -14,6 +14,12 @@
                 <app-memory-chunks [chunks]="modelState.decmem" />
             </ng-template>
         </li>
+        <li ngbNavItem="goal">
+            <button ngbNavLink>Goal</button>
+            <ng-template ngbNavContent>
+                <app-memory-chunks [chunks]="modelState.goal" />
+            </ng-template>
+        </li>
     }
 </ul>
 
