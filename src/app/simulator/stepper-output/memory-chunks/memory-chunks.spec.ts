@@ -12,6 +12,15 @@ describe('MemoryChunks', () => {
       .compileComponents();
 
     fixture = TestBed.createComponent(MemoryChunks);
+    fixture.componentRef.setInput('chunks', [
+        {
+            typeName: 'test',
+            values: {
+                'x': '1',
+                'y': '2',
+            }
+        }
+    ])
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
