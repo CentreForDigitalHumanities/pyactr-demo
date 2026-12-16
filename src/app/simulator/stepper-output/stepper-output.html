@@ -8,24 +8,33 @@
         </ng-template>
     </li>
     @if (sim.modelState(); as modelState) {
-        <li ngbNavItem="decmem">
-            <button ngbNavLink>Declarative memory</button>
+        <li ngbNavItem="state">
+            <button ngbNavLink>Model state</button>
             <ng-template ngbNavContent>
-                <app-memory-chunks [chunks]="modelState.decmem" />
+                <div class="mb-3">
+                    <label class="form-label" for="input-state-view">View:</label>
+                    <select id="input-state-view" class="form-select"
+                        [(ngModel)]="stateView">
+                        <option value="decmem">Declarative memory</option>
+                        <option value="goal">Goal</option>
+                        <option value="productions">Procedural memory</option>
+                    </select>
+                </div>
+
+                @switch (stateView()) {
+                    @case ('decmem') {
+                        <app-memory-chunks [chunks]="modelState.decmem" />
+                    }
+                    @case ('goal') {
+                        <app-memory-chunks [chunks]="modelState.goal" />
+                    }
+                    @case ('productions') {
+                        <app-production-view [rules]="modelState.productions" />
+                    }
+                }
             </ng-template>
         </li>
-        <li ngbNavItem="goal">
-            <button ngbNavLink>Goal</button>
-            <ng-template ngbNavContent>
-                <app-memory-chunks [chunks]="modelState.goal" />
-            </ng-template>
-        </li>
-        <li ngbNavItem="productions">
-            <button ngbNavLink>Procedural memory</button>
-            <ng-template ngbNavContent>
-                <app-production-view [rules]="modelState.productions" />
-            </ng-template>
-        </li>
+
     }
 </ul>
 
