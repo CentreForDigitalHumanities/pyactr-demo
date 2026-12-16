@@ -20,6 +20,12 @@
                 <app-memory-chunks [chunks]="modelState.goal" />
             </ng-template>
         </li>
+        <li ngbNavItem="productions">
+            <button ngbNavLink>Procedural memory</button>
+            <ng-template ngbNavContent>
+                <app-production-view [rules]="modelState.productions" />
+            </ng-template>
+        </li>
     }
 </ul>
 

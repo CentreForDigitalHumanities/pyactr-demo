@@ -5,8 +5,10 @@ export type MemoryChunk = {
     values: { [slot: string]: any }
 };
 
+export type ProductionRules = { [name: string]: string }
+
 export type ModelState = {
-    productions: { [name: string]: string},
+    productions: ProductionRules,
     goal: MemoryChunk[],
     decmem: MemoryChunk[],
 };
