@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MemoryChunks } from './memory-chunks';
+import { MemoryChunksView } from './memory-chunks-view';
 
-describe('MemoryChunks', () => {
-  let component: MemoryChunks;
-  let fixture: ComponentFixture<MemoryChunks>;
+describe('MemoryChunksView', () => {
+  let component: MemoryChunksView;
+  let fixture: ComponentFixture<MemoryChunksView>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MemoryChunks]
+      imports: [MemoryChunksView]
     })
       .compileComponents();
 
-    fixture = TestBed.createComponent(MemoryChunks);
+    fixture = TestBed.createComponent(MemoryChunksView);
     fixture.componentRef.setInput('chunks', [
         {
             typeName: 'test',

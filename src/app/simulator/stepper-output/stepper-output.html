@@ -23,10 +23,10 @@
 
                 @switch (stateView()) {
                     @case ('decmem') {
-                        <app-memory-chunks [chunks]="modelState.decmem" />
+                        <app-memory-chunks-view [chunks]="modelState.decmem" />
                     }
                     @case ('goal') {
-                        <app-memory-chunks [chunks]="modelState.goal" />
+                        <app-memory-chunks-view [chunks]="modelState.goal" />
                     }
                     @case ('productions') {
                         <app-production-view [rules]="modelState.productions" />

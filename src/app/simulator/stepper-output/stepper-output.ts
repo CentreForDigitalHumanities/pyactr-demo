@@ -3,7 +3,7 @@ import { Simulation } from '../simulation-manager';
 import { OutputConsole } from '../output-console/output-console';
 import { NgbNav, NgbNavContent, NgbNavItem, NgbNavLinkBase, NgbNavLinkButton, NgbNavOutlet, NgbDropdown, NgbDropdownToggle } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
-import { MemoryChunks } from './memory-chunks/memory-chunks';
+import { MemoryChunksView } from './memory-chunks-view/memory-chunks-view';
 import { ProductionView } from './production-view/production-view';
 import { FormsModule } from '@angular/forms';
 
@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     imports: [
     OutputConsole, NgbNavContent, NgbNav, NgbNavItem, NgbNavLinkButton,
-    NgbNavLinkBase, NgbNavOutlet, CommonModule, MemoryChunks,
+    NgbNavLinkBase, NgbNavOutlet, CommonModule, MemoryChunksView,
     ProductionView, FormsModule
 ],
     selector: 'app-stepper-output',
