@@ -1,1 +1,14 @@
-<p>production-view works!</p>
+<ul class="list-group">
+    @for (item of rulesArray(); track item[0]) {
+        @let key = item[0];
+        @let rule = item[1];
+        <li class="list-group-item">
+            <p>
+                <b><code>{{key}}</code></b>
+            </p>
+            <div class="bg-light p-2 rounded mb-3">
+                <pre class="mb-0">{{rule}}</pre>
+            </div>
+        </li>
+    }
+</ul>
