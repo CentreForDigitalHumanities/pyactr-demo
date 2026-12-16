@@ -1,20 +1,20 @@
 import { ACTRModel } from "./actr-types";
 
-type MemoryChunk = {
+export type MemoryChunk = {
     typeName: string,
     values: { [slot: string]: any }
 };
 
 export type ModelState = {
     productions: { [name: string]: string},
-    goal: any,
+    goal: MemoryChunk[],
     decmem: MemoryChunk[],
 };
 
 export const getModelState = (model: ACTRModel): ModelState => {
     return {
         productions: serializeProductions(model.productions),
-        goal: serializeMemoryChunk(model.goal),
+        goal: serializeDecMem(model.goal),
         decmem: serializeDecMem(model.decmem),
     }
 }
@@ -32,11 +32,7 @@ const serializeProductions = (productions: any) => {
 const serializeDecMem = (decmem: any): MemoryChunk[] => {
     const data: MemoryChunk[] = [];
     for (let item of decmem) {
-        const values: {[slot: string]: any} = {}
-        for (let [slot, value] of item) {
-            values[slot] = `${value}`;
-        }
-        data.push({ typeName: item.typename, values});
+        data.push(serializeMemoryChunk(item));
     }
     return data;
 }

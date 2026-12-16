@@ -11,7 +11,7 @@
         <li ngbNavItem="decmem">
             <button ngbNavLink>Declarative memory</button>
             <ng-template ngbNavContent>
-                <app-declarative-memory [modelState]="modelState" />
+                <app-memory-chunks [chunks]="modelState.decmem" />
             </ng-template>
         </li>
     }

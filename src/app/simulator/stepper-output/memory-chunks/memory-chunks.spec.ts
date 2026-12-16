@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DeclarativeMemory } from './declarative-memory';
+import { MemoryChunks } from './memory-chunks';
 
-describe('DeclarativeMemory', () => {
-  let component: DeclarativeMemory;
-  let fixture: ComponentFixture<DeclarativeMemory>;
+describe('MemoryChunks', () => {
+  let component: MemoryChunks;
+  let fixture: ComponentFixture<MemoryChunks>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DeclarativeMemory]
+      imports: [MemoryChunks]
     })
       .compileComponents();
 
-    fixture = TestBed.createComponent(DeclarativeMemory);
+    fixture = TestBed.createComponent(MemoryChunks);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -3,12 +3,12 @@ import { Simulation } from '../simulation-manager';
 import { OutputConsole } from '../output-console/output-console';
 import { NgbNav, NgbNavContent, NgbNavItem, NgbNavLinkBase, NgbNavLinkButton, NgbNavOutlet } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
-import { DeclarativeMemory } from './declarative-memory/declarative-memory';
+import { MemoryChunks } from './memory-chunks/memory-chunks';
 
 @Component({
     imports: [
         OutputConsole, NgbNavContent, NgbNav, NgbNavItem, NgbNavLinkButton,
-        NgbNavLinkBase, NgbNavOutlet, CommonModule, DeclarativeMemory
+        NgbNavLinkBase, NgbNavOutlet, CommonModule, MemoryChunks
     ],
     selector: 'app-stepper-output',
     styleUrl: './stepper-output.scss',
