@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { ProductionRules } from '../../../shared/state';
 import { CommonModule } from '@angular/common';
 
+/** Displays a set of production rules */
 @Component({
   imports: [CommonModule],
   selector: 'app-production-view',

@@ -1,3 +1,8 @@
+/**
+ * Utilities for converting ACTRModel to a format that can be sent from the worker to the
+ * client.
+ */
+
 import { ACTRModel } from "./actr-types";
 
 export type MemoryChunk = {
@@ -7,12 +12,18 @@ export type MemoryChunk = {
 
 export type ProductionRules = { [name: string]: string }
 
+/** Describes the current state of an ACTRModel.
+ *
+ * Unlike the ACTRModel itself, this is just a data container, so it can be sent
+ * to the client.
+ * */
 export type ModelState = {
     productions: ProductionRules,
     goal: MemoryChunk[],
     decmem: MemoryChunk[],
 };
 
+/** Convert the ACTRModel object to a ModelState */
 export const getModelState = (model: ACTRModel): ModelState => {
     return {
         productions: serializeProductions(model.productions),

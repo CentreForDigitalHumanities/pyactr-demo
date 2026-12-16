@@ -7,6 +7,9 @@ import { MemoryChunks } from './memory-chunks/memory-chunks';
 import { ProductionView } from './production-view/production-view';
 import { FormsModule } from '@angular/forms';
 
+/**
+ * Container for all output (console, model state) from the stepper
+ */
 @Component({
     imports: [
     OutputConsole, NgbNavContent, NgbNav, NgbNavItem, NgbNavLinkButton,

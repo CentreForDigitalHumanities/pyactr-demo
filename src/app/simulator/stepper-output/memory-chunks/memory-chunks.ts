@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { MemoryChunk, ModelState } from '../../../shared/state';
+import { MemoryChunk } from '../../../shared/state';
 import { CommonModule } from '@angular/common';
 
-
+/** Displays a list of memory chunks */
 @Component({
   imports: [CommonModule],
   selector: 'app-memory-chunks',
